@@ -75,43 +75,55 @@ export default function PortfolioPage() {
           paginatedItems.map((item, index) => (
             <div
               key={item.slug}
-              className="group relative overflow-hidden rounded-xl border border-line bg-paper h-64 select-none cursor-pointer animate-fade-in-up"
+              className="group relative overflow-hidden rounded-xl border border-line bg-paper flex flex-col justify-between select-none cursor-pointer animate-fade-in-up"
               style={{ animationDelay: `${index * 50}ms` }}
             >
-              {/* Image Preview / Gradient placeholder */}
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-              ) : (
-                <div
-                  className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
-                  style={{
-                    background:
-                      "linear-gradient(135deg, rgba(54,82,255,0.14), rgba(255,176,32,0.1)), repeating-linear-gradient(45deg, rgba(11,15,25,0.03) 0 2px, transparent 2px 14px)",
-                  }}
-                />
-              )}
+              {/* Image Preview Container */}
+              <div className="overflow-hidden relative h-48 border-b border-line bg-paper-2">
+                {item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                ) : (
+                  <div
+                    className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, rgba(54,82,255,0.14), rgba(255,176,32,0.1)), repeating-linear-gradient(45deg, rgba(11,15,25,0.03) 0 2px, transparent 2px 14px)",
+                    }}
+                  />
+                )}
 
-              {/* Category Badge on Idle */}
-              <div className="absolute top-4 left-4 z-10 transition-opacity duration-300 group-hover:opacity-0">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper/90 backdrop-blur-xs px-2.5 py-0.5 font-mono text-[9px] font-semibold text-ink shadow-xs">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
-                  {item.category.toUpperCase()}
-                </span>
+                {/* Category Badge on Idle */}
+                <div className="absolute top-4 left-4 z-10 lg:transition-opacity lg:duration-300 lg:group-hover:opacity-0">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper/90 backdrop-blur-xs px-2.5 py-0.5 font-mono text-[9px] font-semibold text-ink shadow-xs">
+                    <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
+                    {item.category.toUpperCase()}
+                  </span>
+                </div>
+
+                {/* Desktop hover dark overlay */}
+                <div className="hidden lg:flex absolute inset-0 bg-ink/80 backdrop-blur-xs flex-col justify-end p-5 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-350 ease-out z-20">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-indigo px-2.5 py-0.5 font-mono text-[9px] font-semibold text-paper shadow-sm mb-3">
+                    {item.category.toUpperCase()}
+                  </span>
+                  <h3 className="text-[15.5px] font-semibold text-paper font-display tracking-tight leading-snug">
+                    {item.name}
+                  </h3>
+                  <p className="text-[12px] text-slate-2 mt-1 leading-normal">
+                    {item.type}
+                  </p>
+                </div>
               </div>
 
-              {/* Hover Dark Overlay with Title & Type */}
-              <div className="absolute inset-0 bg-ink/80 backdrop-blur-xs flex flex-col justify-end p-5 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-350 ease-out z-20">
-                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-indigo px-2.5 py-0.5 font-mono text-[9px] font-semibold text-paper shadow-sm mb-3">
-                  {item.category.toUpperCase()}
-                </span>
-                <h3 className="text-[15.5px] font-semibold text-paper font-display tracking-tight leading-snug">
+              {/* Mobile text block - visible ONLY on mobile/tablet screens */}
+              <div className="p-4 bg-paper lg:hidden border-t border-line/30 flex-1 flex flex-col justify-center text-left">
+                <h3 className="text-[14.5px] font-semibold text-ink leading-tight">
                   {item.name}
                 </h3>
-                <p className="text-[12px] text-slate-2 mt-1 leading-normal">
+                <p className="text-[12px] text-slate mt-1.5 leading-normal">
                   {item.type}
                 </p>
               </div>
