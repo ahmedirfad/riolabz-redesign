@@ -161,15 +161,15 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-xs transition-opacity duration-300 md:hidden"
+          className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-xs transition-opacity duration-300 md:hidden"
         />
       )}
 
       {/* Slide-in Mobile Drawer */}
-      <div className={`fixed inset-y-0 right-0 w-full max-w-[280px] bg-paper border-l border-line z-50 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+      <div className={`fixed inset-y-0 right-0 w-full max-w-[290px] bg-paper/80 backdrop-blur-xl border-l border-line/40 z-50 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
         
-        {/* Drawer Header with Logo & Close Button */}
-        <div className="flex items-center justify-between mb-6 pb-4 border-b border-line/50">
+        {/* Drawer Header with Logo & Cute Close Button */}
+        <div className="flex items-center justify-between mb-6 pb-4 border-b border-line/35">
           <img
             src="/images/logo.png"
             alt="riolabz logo"
@@ -177,10 +177,10 @@ export default function Navbar() {
           />
           <button
             onClick={() => setMobileOpen(false)}
-            className="text-slate hover:text-ink p-1 cursor-pointer transition-colors duration-200"
+            className="flex h-7.5 w-7.5 items-center justify-center rounded-full bg-slate-2/10 hover:bg-slate-2/20 text-slate hover:text-ink cursor-pointer transition-all duration-300"
             aria-label="Close menu"
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+            <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
