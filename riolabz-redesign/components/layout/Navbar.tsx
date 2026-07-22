@@ -161,13 +161,32 @@ export default function Navbar() {
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-30 bg-ink/40 backdrop-blur-xs transition-opacity duration-300 md:hidden"
+          className="fixed inset-0 z-40 bg-ink/40 backdrop-blur-xs transition-opacity duration-300 md:hidden"
         />
       )}
 
       {/* Slide-in Mobile Drawer */}
-      <div className={`fixed inset-y-0 right-0 w-full max-w-[280px] bg-paper border-l border-line z-40 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 pt-22 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="flex flex-col gap-6 text-sm mt-2">
+      <div className={`fixed inset-y-0 right-0 w-full max-w-[280px] bg-paper border-l border-line z-50 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+        
+        {/* Drawer Header with Logo & Close Button */}
+        <div className="flex items-center justify-between mb-6 pb-4 border-b border-line/50">
+          <img
+            src="/images/logo.png"
+            alt="riolabz logo"
+            className="h-[20px] w-auto object-contain"
+          />
+          <button
+            onClick={() => setMobileOpen(false)}
+            className="text-slate hover:text-ink p-1 cursor-pointer transition-colors duration-200"
+            aria-label="Close menu"
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="flex flex-col gap-6 text-sm">
           {/* About Section */}
           <div className="flex flex-col gap-1.5 text-left">
             <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">ABOUT US</div>
