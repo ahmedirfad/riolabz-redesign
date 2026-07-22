@@ -55,7 +55,6 @@ export default function CTABand() {
               <a href="mailto:hello@riolabz.com" className="text-sm font-sans font-medium text-ink hover:text-indigo transition-colors duration-200 w-fit">
                 hello@riolabz.com
               </a>
-              <div className="mt-4 text-[10.5px]">N 09.9312° KERALA · UK · USA</div>
             </div>
           </ScrollReveal>
 
@@ -152,7 +151,7 @@ export default function CTABand() {
                 
                 <button
                   type="submit"
-                  className="group mt-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition-all duration-300 hover:scale-[1.02] hover:bg-indigo hover:text-paper active:scale-[0.98] shadow-sm sm:col-span-2 cursor-pointer w-full text-center flex items-center justify-center gap-2"
+                  className="group mt-2 rounded-lg bg-indigo px-6 py-3.5 text-sm font-semibold text-paper transition-all duration-300 hover:scale-[1.02] hover:bg-indigo/90 active:scale-[0.98] shadow-sm sm:col-span-2 cursor-pointer w-full text-center flex items-center justify-center gap-2"
                 >
                   Send Briefing
                   <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>

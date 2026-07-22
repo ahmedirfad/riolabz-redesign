@@ -196,7 +196,7 @@ export default function ContactPage() {
 
                 <button
                   type="submit"
-                  className="group mt-2 rounded-lg bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition-all duration-300 hover:scale-[1.02] hover:bg-indigo hover:text-paper active:scale-[0.98] shadow-sm sm:col-span-2 cursor-pointer w-full text-center flex items-center justify-center gap-2"
+                  className="group mt-2 rounded-lg bg-indigo px-6 py-3.5 text-sm font-semibold text-paper transition-all duration-300 hover:scale-[1.02] hover:bg-indigo/90 active:scale-[0.98] shadow-sm sm:col-span-2 cursor-pointer w-full text-center flex items-center justify-center gap-2"
                 >
                   Send Briefing
                   <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>

@@ -140,7 +140,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           <Link
             href="/contact"
-            className="hidden sm:inline-flex rounded-md bg-ink px-4.5 py-2.5 text-sm font-display font-medium text-paper transition-all duration-300 hover:scale-[1.03] hover:bg-indigo hover:text-paper active:scale-[0.98] shadow-xs"
+            className="hidden sm:inline-flex rounded-md bg-indigo px-4.5 py-2.5 text-sm font-display font-medium text-paper transition-all duration-300 hover:scale-[1.03] hover:bg-indigo/90 active:scale-[0.98] shadow-xs"
           >
             Contact us
           </Link>
@@ -237,7 +237,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="w-full text-center rounded-md bg-ink px-4 py-3.5 mt-2 text-sm font-semibold text-paper transition-all duration-200 hover:bg-indigo hover:text-paper shadow-sm"
+            className="w-full text-center rounded-md bg-indigo px-4 py-3.5 mt-2 text-sm font-semibold text-paper transition-all duration-200 hover:bg-indigo/90 shadow-sm"
           >
             Contact us
           </Link>

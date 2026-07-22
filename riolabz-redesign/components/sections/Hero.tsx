@@ -43,9 +43,9 @@ export default function Hero() {
           <div className="animate-fade-in-up delay-450 flex flex-wrap items-center gap-3.5">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-md bg-ink px-5.5 py-3.5 text-sm font-medium text-paper transition-all duration-300 hover:scale-[1.03] hover:bg-indigo hover:text-paper active:scale-[0.98] shadow-xs cursor-pointer"
+              className="group inline-flex items-center gap-2 rounded-md bg-indigo px-5.5 py-3.5 text-sm font-medium text-paper transition-all duration-300 hover:scale-[1.03] hover:bg-indigo/90 active:scale-[0.98] shadow-xs cursor-pointer"
             >
-              Start a project
+              Contact us
               <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1">→</span>
             </Link>
             <Link
