@@ -53,7 +53,7 @@ const writtenReviews = [
   {
     quote: "The offshore dev team from Riolabz integrated seamlessly into our product design workflows. They are fast, cost-effective, and highly communicative. Highly recommended.",
     author: "Co-Founder & CTO",
-    company: "Autochek Mobile",
+    company: "AutoSmart Mobile",
   },
   {
     quote: "We partnered with Riolabz for our custom auction engine platform. The system is extremely scalable, handling hundreds of live bids and parallel user sessions without high latency.",

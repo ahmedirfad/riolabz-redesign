@@ -157,78 +157,67 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+      {/* Mobile Menu Backdrop */}
+      {mobileOpen && (
+        <div
+          onClick={() => setMobileOpen(false)}
+          className="fixed inset-0 z-30 bg-ink/40 backdrop-blur-xs transition-opacity duration-300 md:hidden"
+        />
+      )}
 
       {/* Slide-in Mobile Drawer */}
-      <div className={`fixed inset-y-0 right-0 w-full max-w-sm bg-paper border-l border-line z-40 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 pt-22 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
-        <div className="flex flex-col gap-5 text-base font-semibold text-slate mt-4">
-          {/* About Mobile Accordion */}
-          <div className="flex flex-col border-b border-line/50 pb-3">
-            <button
-              onClick={() => toggleAccordion("about")}
-              className="flex justify-between items-center text-ink w-full font-semibold"
-            >
-              <span>About</span>
-              <span className={`text-xs transform transition-transform duration-300 ${activeAccordion === "about" ? "rotate-180" : ""}`}>▼</span>
-            </button>
-            <div className={`flex flex-col gap-2.5 pl-4 mt-2 overflow-hidden transition-all duration-300 ${activeAccordion === "about" ? "max-h-[300px]" : "max-h-0"}`}>
-              {aboutLinks.map((l) => (
-                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-sm font-medium hover:text-indigo py-0.5">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
+      <div className={`fixed inset-y-0 right-0 w-full max-w-[280px] bg-paper border-l border-line z-40 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 pt-22 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="flex flex-col gap-6 text-sm mt-2">
+          {/* About Section */}
+          <div className="flex flex-col gap-1.5 text-left">
+            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">ABOUT US</div>
+            {aboutLinks.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+                {l.label}
+              </Link>
+            ))}
           </div>
 
-          {/* Services Mobile Accordion */}
-          <div className="flex flex-col border-b border-line/50 pb-3">
-            <button
-              onClick={() => toggleAccordion("services")}
-              className="flex justify-between items-center text-ink w-full font-semibold"
-            >
-              <span>Services</span>
-              <span className={`text-xs transform transition-transform duration-300 ${activeAccordion === "services" ? "rotate-180" : ""}`}>▼</span>
-            </button>
-            <div className={`flex flex-col gap-2.5 pl-4 mt-2 overflow-hidden transition-all duration-300 ${activeAccordion === "services" ? "max-h-[400px]" : "max-h-0"}`}>
-              {serviceLinks.map((l) => (
-                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-sm font-medium hover:text-indigo py-0.5">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
+          {/* Services Section */}
+          <div className="flex flex-col gap-1.5 text-left">
+            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">OUR SERVICES</div>
+            {serviceLinks.slice(0, 4).map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+                {l.label}
+              </Link>
+            ))}
+            <Link href="/services" onClick={() => setMobileOpen(false)} className="text-indigo hover:underline font-semibold py-0.5 text-xs mt-0.5">
+              View all services →
+            </Link>
           </div>
 
-          {/* Solutions Mobile Accordion */}
-          <div className="flex flex-col border-b border-line/50 pb-3">
-            <button
-              onClick={() => toggleAccordion("solutions")}
-              className="flex justify-between items-center text-ink w-full font-semibold"
-            >
-              <span>Solutions</span>
-              <span className={`text-xs transform transition-transform duration-300 ${activeAccordion === "solutions" ? "rotate-180" : ""}`}>▼</span>
-            </button>
-            <div className={`flex flex-col gap-2.5 pl-4 mt-2 overflow-hidden transition-all duration-300 ${activeAccordion === "solutions" ? "max-h-[200px]" : "max-h-0"}`}>
-              {solutionLinks.map((l) => (
-                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-sm font-medium hover:text-indigo py-0.5">
-                  {l.label}
-                </Link>
-              ))}
-            </div>
+          {/* Solutions Section */}
+          <div className="flex flex-col gap-1.5 text-left">
+            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">SOLUTIONS</div>
+            {solutionLinks.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+                {l.label}
+              </Link>
+            ))}
           </div>
 
-          <Link href="/portfolio" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo py-1 border-b border-line/50 pb-3">
-            Portfolios
-          </Link>
-          <Link href="/blogs" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo py-1 border-b border-line/50 pb-3">
-            Blog
-          </Link>
-          <Link href="/career" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo py-1 border-b border-line/50 pb-3">
-            Careers
-          </Link>
+          {/* Main Pages */}
+          <div className="flex flex-col gap-2 pt-4 border-t border-line/45 text-left">
+            <Link href="/portfolio" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+              Portfolios
+            </Link>
+            <Link href="/blogs" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+              Blog
+            </Link>
+            <Link href="/career" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+              Careers
+            </Link>
+          </div>
 
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="w-full text-center rounded-md bg-ink px-4 py-3 mt-4 text-sm font-semibold text-paper transition-all duration-200 hover:bg-indigo hover:text-paper"
+            className="w-full text-center rounded-md bg-ink px-4 py-3 mt-4 text-sm font-semibold text-paper transition-all duration-200 hover:bg-indigo hover:text-paper shadow-sm"
           >
             Contact us
           </Link>

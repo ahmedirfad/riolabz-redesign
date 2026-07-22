@@ -43,7 +43,7 @@ export default function ServicesGrid() {
                   <img
                     src={s.heroImage}
                     alt={s.title}
-                    className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-102"
+                    className="absolute inset-0 h-full w-full object-cover grayscale-0 lg:grayscale transition-all duration-500 lg:group-hover:grayscale-0 group-hover:scale-102"
                   />
                   {/* Floating Glyph Icon */}
                   <div className="absolute top-3 left-3 h-8 w-8 flex items-center justify-center rounded-lg border border-line bg-paper/90 backdrop-blur-xs transition-all duration-350 ease-out group-hover:bg-indigo group-hover:border-indigo group-hover:text-paper group-hover:rotate-6 shadow-sm">

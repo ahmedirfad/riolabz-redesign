@@ -8,8 +8,8 @@ export type PortfolioItem = {
 
 export const portfolio: PortfolioItem[] = [
   {
-    slug: "autochek",
-    name: "Autochek / Autosmart",
+    slug: "autosmart",
+    name: "Autosmart",
     category: "Automotive",
     type: "Vehicle marketplace & bidding platform",
     image: "/images/portfolio-1.jpg",
