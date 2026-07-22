@@ -157,27 +157,21 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-      {/* Mobile Menu Backdrop */}
-      {mobileOpen && (
-        <div
-          onClick={() => setMobileOpen(false)}
-          className="fixed inset-0 z-40 bg-ink/20 backdrop-blur-xs transition-opacity duration-300 md:hidden"
-        />
-      )}
-
-      {/* Slide-in Mobile Drawer */}
-      <div className={`fixed inset-y-0 right-0 w-full max-w-[290px] bg-paper/80 backdrop-blur-xl border-l border-line/40 z-50 shadow-2xl transition-transform duration-300 ease-out transform md:hidden flex flex-col p-6 overflow-y-auto ${mobileOpen ? "translate-x-0" : "translate-x-full"}`}>
+      {/* Full-Screen Glassmorphic Mobile Menu */}
+      <div className={`fixed inset-0 w-full h-screen bg-paper/95 backdrop-blur-2xl z-50 flex flex-col md:hidden transition-all duration-300 ease-in-out ${mobileOpen ? "opacity-100 visible pointer-events-auto" : "opacity-0 invisible pointer-events-none"}`}>
         
-        {/* Drawer Header with Logo & Cute Close Button */}
-        <div className="flex items-center justify-between mb-6 pb-4 border-b border-line/35">
-          <img
-            src="/images/logo.png"
-            alt="riolabz logo"
-            className="h-[20px] w-auto object-contain"
-          />
+        {/* Mobile Header Row */}
+        <div className="flex items-center justify-between px-6 py-4 border-b border-line/45">
+          <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center">
+            <img
+              src="/images/logo.png"
+              alt="riolabz logo"
+              className="h-[26px] w-auto object-contain"
+            />
+          </Link>
           <button
             onClick={() => setMobileOpen(false)}
-            className="flex h-7.5 w-7.5 items-center justify-center rounded-full bg-slate-2/10 hover:bg-slate-2/20 text-slate hover:text-ink cursor-pointer transition-all duration-300"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-2/10 hover:bg-slate-2/20 text-slate hover:text-ink cursor-pointer transition-all duration-300"
             aria-label="Close menu"
           >
             <svg className="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
@@ -186,42 +180,49 @@ export default function Navbar() {
           </button>
         </div>
 
-        <div className="flex flex-col gap-6 text-sm">
+        {/* Scrollable Link list */}
+        <div className="flex-1 overflow-y-auto px-6 py-8 flex flex-col gap-7.5">
           {/* About Section */}
-          <div className="flex flex-col gap-1.5 text-left">
-            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">ABOUT US</div>
-            {aboutLinks.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
-                {l.label}
-              </Link>
-            ))}
+          <div className="flex flex-col gap-2.5 text-left">
+            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider">ABOUT US</div>
+            <div className="grid grid-cols-2 gap-2">
+              {aboutLinks.map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-1 transition-colors">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Services Section */}
-          <div className="flex flex-col gap-1.5 text-left">
-            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">OUR SERVICES</div>
-            {serviceLinks.slice(0, 4).map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
-                {l.label}
-              </Link>
-            ))}
-            <Link href="/services" onClick={() => setMobileOpen(false)} className="text-indigo hover:underline font-semibold py-0.5 text-xs mt-0.5">
+          <div className="flex flex-col gap-2.5 text-left border-t border-line/35 pt-6">
+            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider">OUR SERVICES</div>
+            <div className="grid grid-cols-2 gap-2">
+              {serviceLinks.slice(0, 6).map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-1 transition-colors">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+            <Link href="/services" onClick={() => setMobileOpen(false)} className="text-indigo hover:underline font-semibold py-1 text-xs">
               View all services →
             </Link>
           </div>
 
           {/* Solutions Section */}
-          <div className="flex flex-col gap-1.5 text-left">
-            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider mb-1">SOLUTIONS</div>
-            {solutionLinks.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
-                {l.label}
-              </Link>
-            ))}
+          <div className="flex flex-col gap-2.5 text-left border-t border-line/35 pt-6">
+            <div className="text-[10px] font-mono font-bold text-slate-2 uppercase tracking-wider">SOLUTIONS</div>
+            <div className="flex flex-col gap-1.5">
+              {solutionLinks.map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
           </div>
 
           {/* Main Pages */}
-          <div className="flex flex-col gap-2 pt-4 border-t border-line/45 text-left">
+          <div className="flex flex-col gap-3 pt-6 border-t border-line/35 text-left">
             <Link href="/portfolio" onClick={() => setMobileOpen(false)} className="text-ink hover:text-indigo font-semibold py-0.5 transition-colors">
               Portfolios
             </Link>
@@ -236,7 +237,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setMobileOpen(false)}
-            className="w-full text-center rounded-md bg-ink px-4 py-3 mt-4 text-sm font-semibold text-paper transition-all duration-200 hover:bg-indigo hover:text-paper shadow-sm"
+            className="w-full text-center rounded-md bg-ink px-4 py-3.5 mt-2 text-sm font-semibold text-paper transition-all duration-200 hover:bg-indigo hover:text-paper shadow-sm"
           >
             Contact us
           </Link>
